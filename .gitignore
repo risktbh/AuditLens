@@ -1,0 +1,10 @@
+.sdk/
+*.exe
+node_modules/
+tmp/
+output/
+*.zip
+*.xlsx
+*.docx
+*.pdf
+.env*

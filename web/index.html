@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AuditLens • Procurement Fraud Scanner</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/icons.js" defer></script>
+    <script src="/controls.js" defer></script>
+    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="/controls.css" />
+    <script src="/analytics.js" defer></script>
+    <link rel="stylesheet" href="/analytics.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <strong><i data-i="ScanLine"></i>AuditLens</strong>
+        <nav>
+          <button id="home" class="active">
+            <i data-i="LayoutDashboard"></i>Overview</button
+          ><button id="find"><i data-i="Flag"></i>Findings</button
+          ><button id="rules">
+            <i data-i="SlidersHorizontal"></i>Detection rules
+          </button>
+        </nav>
+        <span class="local"><b></b> Local workspace</span
+        ><span class="avatar">AU</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="flex title">
+        <div>
+          <h1 id="heading">Procurement overview</h1>
+          <div class="flex sub">
+            <span id="source">Scanning demo data…</span><span id="dates"></span>
+          </div>
+        </div>
+        <div class="flex actions">
+          <button id="report"><i data-i="Download"></i>Export report</button
+          ><button class="primary" id="upload">
+            <i data-i="Upload"></i>New scan
+          </button>
+        </div>
+      </section>
+      <section id="controlTabs" aria-label="Procurement controls"></section>
+      <section id="controls" hidden></section>
+      <div id="overview">
+        <p class="scope">
+          Overview and Findings cover the five transaction rules. Select a
+          control above for its separate results.
+        </p>
+        <section id="metrics"></section>
+        <section class="charts">
+          <article>
+            <div class="flex">
+              <h2>Spend overview</h2>
+              <select id="interval" aria-label="Spend interval">
+                <option>Weekly</option>
+                <option>Monthly</option>
+                <option>Daily</option>
+              </select>
+            </div>
+            <div class="flex legend">
+              <span><b></b>Total spend</span><span><b></b>Flagged amount</span>
+            </div>
+            <div id="plot"></div>
+          </article>
+          <article>
+            <div class="flex">
+              <h2>Findings by rule</h2>
+              <span id="hits"></span>
+            </div>
+            <div id="bars"></div>
+          </article>
+        </section>
+      </div>
+      <article class="table">
+        <div class="flex filters">
+          <h2>Audit findings <span id="count"></span></h2>
+          <label class="search"
+            ><i data-i="Search"></i
+            ><input
+              type="search"
+              id="search"
+              placeholder="Search PO, vendor, invoice…"
+              aria-label="Search findings"
+          /></label>
+          <select id="level" aria-label="Risk">
+            <option value="">All risks</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+          <select id="rule" aria-label="Rule">
+            <option value="">All rules</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Purchase order</th>
+                <th>Date</th>
+                <th>Vendor</th>
+                <th>Finding</th>
+                <th>Risk</th>
+                <th>Amount (IDR)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="flex foot">
+          <span id="page"></span
+          ><button aria-label="Previous" id="prev">
+            <i data-i="ChevronLeft"></i></button
+          ><button aria-label="Next" id="next">
+            <i data-i="ChevronRight"></i>
+          </button>
+        </div>
+      </article>
+      <footer>
+        Flags are leads for review. Verify each finding against supporting
+        documents.
+      </footer>
+    </main>
+    <dialog id="modal">
+      <button id="close" aria-label="Close"><i data-i="X"></i></button>
+      <section id="content"></section>
+    </dialog>
+    <div id="status" hidden role="status"></div>
+  </body>
+</html>
